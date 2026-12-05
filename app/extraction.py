@@ -96,8 +96,9 @@ class ClaudeExtractor:
         try:
             msg = self.client.messages.create(
                 model=self.model_version,
-                max_tokens=2000,
-                temperature=0,
+                # No temperature: API version 2026-10-21 rejects sampling parameters.
+                # Thinking is on by default and counts toward max_tokens, so leave room.
+                max_tokens=16000,
                 system=SYSTEM_PROMPT,
                 messages=[{"role": "user", "content": f"<document>\n{text}\n</document>"}],
             )
