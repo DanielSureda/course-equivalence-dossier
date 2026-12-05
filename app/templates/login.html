@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<section style="max-width:380px"><h1>Sign in</h1>
+<p class="note">Seeded prototype accounts (NFR-07a): <b>tai</b> (reviewer + decision), <b>reviewer</b>, <b>committee</b>, <b>admin</b>. Password from <code>DOSSIER_DEMO_PASSWORD</code> (default <code>demo</code>).</p>
+<form method="post" action="/login"><p><input name="username" placeholder="username" required></p>
+<p><input name="password" type="password" placeholder="password" required></p><button class="primary">Sign in</button></form></section>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<section><h1>Course pairs</h1><p class="note">Signed in as {{ user }} — roles: {{ roles|join(", ") }}</p>
+<table><tr><th>Pair</th><th>UC3M course</th><th>Type</th><th>State</th></tr>
+{% for p in pairs %}<tr><td><a href="/pairs/{{ p.pair_id }}">{{ p.pair_id }}</a></td><td>{{ p.uc3m_title }} ({{ p.uc3m_code }})</td><td>{{ p.course_type }}</td><td>{{ p.state }}</td></tr>
+{% else %}<tr><td colspan="4">No pairs yet. Run <code>python -m scripts.seed_demo</code> or register one below.</td></tr>{% endfor %}</table></section>
+<section><h2>Register a course pair (IF-01)</h2>
+<form method="post" action="/pairs"><input name="uc3m_code" placeholder="UC3M code" required> <input name="uc3m_title" placeholder="UC3M title" required>
+<input name="host_code" placeholder="FAU code, e.g. CNT 4403" required> <select name="course_type"><option>compulsory</option><option>elective</option></select>
+<button class="primary">Register</button></form></section>
+{% endblock %}
