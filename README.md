@@ -64,7 +64,8 @@ git clone https://github.com/DanielSureda/course-equivalence-dossier.git
 cd course-equivalence-dossier
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+# Windows, if activation is blocked: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+python -m pip install -r requirements.txt
 cp .env.example .env               # then edit .env if you want to use Claude
 ```
 
@@ -88,7 +89,7 @@ Load it with `export $(grep -v '^#' .env | xargs)` (Linux/macOS) or set the vari
 
 ```bash
 python -m scripts.seed_demo        # loads demo pairs S1, S2, S3, S12, S13
-uvicorn app.main:app --reload      # open http://127.0.0.1:8000
+python -m uvicorn app.main:app --reload   # open http://127.0.0.1:8000
 ```
 
 Sign in with one of the seeded accounts (NFR-07a):
