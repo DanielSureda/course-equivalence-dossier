@@ -1,7 +1,8 @@
 """Extraction evaluation (A2 Section 8.6): per-attribute precision against hand-labelled values.
 
     python -m scripts.evaluate_extraction                 # mock extractor (sanity check of the harness)
-    EXTRACTOR=claude python -m scripts.evaluate_extraction  # the real evaluation, needs ANTHROPIC_API_KEY
+    EXTRACTOR=claude python -m scripts.evaluate_extraction  # real evaluation, needs ANTHROPIC_API_KEY
+    EXTRACTOR=gemini python -m scripts.evaluate_extraction  # real evaluation on the free tier, needs GEMINI_API_KEY
 
 GOLD values are labelled by hand from the synthetic documents in app/demo_data.py.
 REVIEW THEM YOURSELF before quoting any number in the report.

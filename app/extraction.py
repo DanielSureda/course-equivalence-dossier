@@ -4,6 +4,7 @@ One request per document, containing that document's text and nothing else
 (AI-01, PR-02). Two interchangeable extractors:
 
 * ClaudeExtractor  — calls the Anthropic Messages API (needs ANTHROPIC_API_KEY).
+* GeminiExtractor  — same prompt on the Gemini API free tier (needs GEMINI_API_KEY).
 * MockExtractor    — deterministic, rule-based; lets the tests, the CI and a
                      reviewer without an API key run the whole pipeline.
 
@@ -113,9 +114,56 @@ class ClaudeExtractor:
             raise MalformedOutput(f"not JSON: {exc}") from exc
 
 
+class GeminiExtractor:
+    """Same contract as ClaudeExtractor, on the Gemini API free tier (needs GEMINI_API_KEY).
+
+    Added so the real-model evaluation can run without a paid key. Same prompt,
+    one document per request, and the same verbatim validator downstream.
+    """
+
+    def __init__(self, model: str | None = None):
+        from google import genai  # imported lazily so the mock path needs no SDK
+        from google.genai import errors, types
+
+        key = os.getenv("GEMINI_API_KEY")
+        if not key:
+            raise DomainError(503, "GEMINI_API_KEY is not set; use EXTRACTOR=mock")
+        self.client = genai.Client(api_key=key)
+        self.model_version = model or os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+        self._errors, self._types = errors, types
+
+    def extract(self, text: str, side: str) -> dict:
+        config = self._types.GenerateContentConfig(
+            system_instruction=SYSTEM_PROMPT,
+            response_mime_type="application/json",
+        )
+        try:
+            resp = self.client.models.generate_content(
+                model=self.model_version,
+                contents=f"<document>\n{text}\n</document>",
+                config=config,
+            )
+        except self._errors.ServerError as exc:
+            raise ExtractionUnavailable(str(exc)) from exc
+        except self._errors.ClientError as exc:
+            if exc.code in (408, 429):  # timeout / free-tier rate limit: retry with backoff
+                raise ExtractionUnavailable(str(exc)) from exc
+            raise
+        raw = (resp.text or "").strip()
+        raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw)
+        try:
+            return json.loads(raw)
+        except json.JSONDecodeError as exc:
+            raise MalformedOutput(f"not JSON: {exc}") from exc
+
+
 def get_extractor():
     kind = os.getenv("EXTRACTOR", "mock").lower()
-    return ClaudeExtractor() if kind == "claude" else MockExtractor()
+    if kind == "claude":
+        return ClaudeExtractor()
+    if kind == "gemini":
+        return GeminiExtractor()
+    return MockExtractor()
 
 
 def _call_with_retries(extractor, text, side, backoff):

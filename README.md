@@ -72,9 +72,11 @@ cp .env.example .env               # then edit .env if you want to use Claude
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
-| `EXTRACTOR` | `mock` | `mock` = deterministic rule-based extractor, no API key needed. `claude` = Anthropic API. |
+| `EXTRACTOR` | `mock` | `mock` = deterministic rule-based extractor, no API key needed. `claude` = Anthropic API. `gemini` = Gemini API (free tier). |
 | `ANTHROPIC_API_KEY` | — | Only for `EXTRACTOR=claude`. Never commit it. |
 | `CLAUDE_MODEL` | `claude-sonnet-5-5` | Model used for extraction. |
+| `GEMINI_API_KEY` | — | Only for `EXTRACTOR=gemini`. Free key from https://aistudio.google.com/apikey. Never commit it. |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Gemini model used for extraction. |
 | `DOSSIER_DB` | `data/dossier.db` | SQLite database. Delete it to reset. |
 | `DOSSIER_STORAGE` | `data/documents` | Where original documents are stored. |
 | `DOSSIER_DEMO_PASSWORD` | `demo` | Password of the seeded accounts. |
@@ -115,7 +117,7 @@ The JSON API is documented at http://127.0.0.1:8000/docs (HTTP Basic auth with t
 
 ```bash
 python -m pytest -v                         # 36 tests: S1–S13, T-01…T-19 (core), HTTP API
-python -m scripts.evaluate_extraction       # per-attribute precision; set EXTRACTOR=claude for the real run
+python -m scripts.evaluate_extraction       # per-attribute precision; set EXTRACTOR=gemini or claude for a real run
 ```
 
 Every test runs with the mock extractor, so the suite needs no network and no API key. The latest
