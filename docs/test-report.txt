@@ -1,47 +1,48 @@
-============================= test session starts ==============================
-platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python
+============================= test session starts =============================
+platform win32 -- Python 3.14.2, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\danie\projects\course-equivalence-dossier\.venv\Scripts\python.exe
 cachedir: .pytest_cache
-rootdir: /home/claude/course-equivalence-dossier
+rootdir: C:\Users\danie\projects\course-equivalence-dossier
 configfile: pytest.ini
 testpaths: tests
-plugins: platformdirs-4.13.5, anyio-4.15.1
-collecting ... collected 36 items
+plugins: anyio-4.16.0
+collecting ... collected 37 items
 
-tests/test_api.py::test_full_flow_over_http PASSED
-tests/test_api.py::test_workbench_pages_render PASSED
-tests/test_controls.py::test_T01_registration_before_extraction PASSED
-tests/test_controls.py::test_T02_stored_original_unaltered PASSED
-tests/test_controls.py::test_T03_spanish_guide_language_recorded PASSED
-tests/test_controls.py::test_T05_validator_accepts_verbatim_quotes[Credits: 3 credit hours] PASSED
-tests/test_controls.py::test_T05_validator_accepts_verbatim_quotes[Credits:   3\n credit   hours] PASSED
-tests/test_controls.py::test_T05_validator_normalization_fixtures PASSED
-tests/test_controls.py::test_T05_mutation_fabrications_rejected PASSED
-tests/test_controls.py::test_T06_absent_contact_hours_never_recorded PASSED
-tests/test_controls.py::test_T07_conflict_keeps_both_values_and_stays_out_of_table PASSED
-tests/test_controls.py::test_T08_correction_keeps_prior_value_and_actor PASSED
-tests/test_controls.py::test_T09_reextraction_keeps_corrected_values PASSED
-tests/test_controls.py::test_T10_dossier_only_reviewed_values_and_lint PASSED
-tests/test_controls.py::test_T11_revision_keeps_previous_and_reopens_approval PASSED
-tests/test_controls.py::test_T13_concurrent_edit_returns_409_and_writes_nothing PASSED
-tests/test_controls.py::test_T14_student_data_held_instructor_email_accepted PASSED
-tests/test_controls.py::test_T15_decision_guard PASSED
-tests/test_controls.py::test_T16_model_failure_is_isolated PASSED
-tests/test_controls.py::test_T19_differently_worded_topics_raise_no_conflict PASSED
-tests/test_controls.py::test_audit_log_is_append_only PASSED
-tests/test_scenarios.py::test_S1_clean_pair PASSED
-tests/test_scenarios.py::test_S2_code_conflict_student_copy PASSED
-tests/test_scenarios.py::test_S3_thin_syllabus_then_requested_document PASSED
-tests/test_scenarios.py::test_S4_known_pair_surfaces_prior_decision PASSED
-tests/test_scenarios.py::test_S5_stale_precedent_names_changed_attribute PASSED
-tests/test_scenarios.py::test_S5b_reextracting_same_document_is_not_stale PASSED
-tests/test_scenarios.py::test_S6_conversion_with_registered_rule PASSED
-tests/test_scenarios.py::test_S7_close_and_poor_pairs_get_the_same_neutral_structure PASSED
-tests/test_scenarios.py::test_S8_approving_the_dossier_records_no_decision PASSED
-tests/test_scenarios.py::test_S9_escalation_only_committee_decides PASSED
-tests/test_scenarios.py::test_S10_renumbered_course_keeps_precedent_and_flags_code PASSED
-tests/test_scenarios.py::test_S11_scanned_syllabus_is_unreadable PASSED
-tests/test_scenarios.py::test_S12_no_conversion_rule PASSED
-tests/test_scenarios.py::test_S13_elective_pair_is_out_of_scope PASSED
-tests/test_scenarios.py::test_imported_precedent_shows_staleness_unknown PASSED
+tests/test_api.py::test_full_flow_over_http PASSED                       [  2%]
+tests/test_api.py::test_workbench_pages_render PASSED                    [  5%]
+tests/test_api.py::test_pair_page_with_open_flags_renders PASSED         [  8%]
+tests/test_controls.py::test_T01_registration_before_extraction PASSED   [ 10%]
+tests/test_controls.py::test_T02_stored_original_unaltered PASSED        [ 13%]
+tests/test_controls.py::test_T03_spanish_guide_language_recorded PASSED  [ 16%]
+tests/test_controls.py::test_T05_validator_accepts_verbatim_quotes[Credits: 3 credit hours] PASSED [ 18%]
+tests/test_controls.py::test_T05_validator_accepts_verbatim_quotes[Credits:   3\n credit   hours] PASSED [ 21%]
+tests/test_controls.py::test_T05_validator_normalization_fixtures PASSED [ 24%]
+tests/test_controls.py::test_T05_mutation_fabrications_rejected PASSED   [ 27%]
+tests/test_controls.py::test_T06_absent_contact_hours_never_recorded PASSED [ 29%]
+tests/test_controls.py::test_T07_conflict_keeps_both_values_and_stays_out_of_table PASSED [ 32%]
+tests/test_controls.py::test_T08_correction_keeps_prior_value_and_actor PASSED [ 35%]
+tests/test_controls.py::test_T09_reextraction_keeps_corrected_values PASSED [ 37%]
+tests/test_controls.py::test_T10_dossier_only_reviewed_values_and_lint PASSED [ 40%]
+tests/test_controls.py::test_T11_revision_keeps_previous_and_reopens_approval PASSED [ 43%]
+tests/test_controls.py::test_T13_concurrent_edit_returns_409_and_writes_nothing PASSED [ 45%]
+tests/test_controls.py::test_T14_student_data_held_instructor_email_accepted PASSED [ 48%]
+tests/test_controls.py::test_T15_decision_guard PASSED                   [ 51%]
+tests/test_controls.py::test_T16_model_failure_is_isolated PASSED        [ 54%]
+tests/test_controls.py::test_T19_differently_worded_topics_raise_no_conflict PASSED [ 56%]
+tests/test_controls.py::test_audit_log_is_append_only PASSED             [ 59%]
+tests/test_scenarios.py::test_S1_clean_pair PASSED                       [ 62%]
+tests/test_scenarios.py::test_S2_code_conflict_student_copy PASSED       [ 64%]
+tests/test_scenarios.py::test_S3_thin_syllabus_then_requested_document PASSED [ 67%]
+tests/test_scenarios.py::test_S4_known_pair_surfaces_prior_decision PASSED [ 70%]
+tests/test_scenarios.py::test_S5_stale_precedent_names_changed_attribute PASSED [ 72%]
+tests/test_scenarios.py::test_S5b_reextracting_same_document_is_not_stale PASSED [ 75%]
+tests/test_scenarios.py::test_S6_conversion_with_registered_rule PASSED  [ 78%]
+tests/test_scenarios.py::test_S7_close_and_poor_pairs_get_the_same_neutral_structure PASSED [ 81%]
+tests/test_scenarios.py::test_S8_approving_the_dossier_records_no_decision PASSED [ 83%]
+tests/test_scenarios.py::test_S9_escalation_only_committee_decides PASSED [ 86%]
+tests/test_scenarios.py::test_S10_renumbered_course_keeps_precedent_and_flags_code PASSED [ 89%]
+tests/test_scenarios.py::test_S11_scanned_syllabus_is_unreadable PASSED  [ 91%]
+tests/test_scenarios.py::test_S12_no_conversion_rule PASSED              [ 94%]
+tests/test_scenarios.py::test_S13_elective_pair_is_out_of_scope PASSED   [ 97%]
+tests/test_scenarios.py::test_imported_precedent_shows_staleness_unknown PASSED [100%]
 
-============================== 36 passed in 0.81s ==============================
+============================= 37 passed in 4.91s ==============================

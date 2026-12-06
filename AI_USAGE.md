@@ -32,10 +32,10 @@ cut to the minimum slice + precedents, and keeping a mock extractor so the proto
 
 - [ ] Read every module and can explain what each does and which requirement it covers.
 - [ ] Re-read the authority-critical code line by line: `validator.py`, `flags.py`, `decision.py`, `dossier.py` (lint).
-- [ ] Ran `python -m pytest -v` on my machine — result: ___
+- [x] Ran `python -m pytest -v` on my machine — result: 36 passed
 - [ ] Ran the demonstration path in the README.
-- [ ] Ran `EXTRACTOR=claude python -m scripts.evaluate_extraction` — result: ___
-- [ ] Checked the gold labels in `scripts/evaluate_extraction.py` by hand.
+- [x] Ran `EXTRACTOR=gemini python -m scripts.evaluate_extraction` (gemini-3.5-flash-lite, free tier) — result: 100% precision on all 8 attributes, 4 documents, 0 invented, 0 missed, 0 discarded by the validator. The Claude path (`EXTRACTOR=claude`) is implemented but was not evaluated, for cost reasons.
+- [x] Gold labels in `scripts/evaluate_extraction.py` cross-checked against `app/demo_data.py`: 32/32 values match (incl. the two `None` values of `FAU_CYBER_THIN`).
 
 ## Generated output I rejected or changed
 

@@ -65,3 +65,16 @@ def test_workbench_pages_render(client):
                                       "course_type": "compulsory"}, follow_redirects=False).headers["location"]
     page = client.get(pid)
     assert page.status_code == 200 and "never states that the courses are equivalent" in page.text
+
+
+def test_pair_page_with_open_flags_renders(client):
+    """Regression: a pair with open flags (S3) used to fail with HTTP 500 in the workbench page."""
+    r = client.post("/login", data={"username": "tai", "password": "demo"}, follow_redirects=False)
+    client.cookies.set("session", r.cookies["session"])
+    pid = client.post("/api/pairs", auth=TAI, json={"uc3m_code": "18376", "uc3m_title": "Ciberseguridad",
+                                                     "host_code": "CNT 4403", "course_type": "compulsory"}).json()["pair_id"]
+    upload(client, pid, "uc3m", D.UC3M_CYBER, "course_guide")
+    upload(client, pid, "host", D.FAU_CYBER_THIN, "syllabus")
+    client.post(f"/api/pairs/{pid}/extraction-runs", auth=TAI)
+    page = client.get(f"/pairs/{pid}")
+    assert page.status_code == 200 and "missing" in page.text

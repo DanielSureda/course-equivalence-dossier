@@ -116,7 +116,7 @@ The JSON API is documented at http://127.0.0.1:8000/docs (HTTP Basic auth with t
 ## Test
 
 ```bash
-python -m pytest -v                         # 36 tests: S1–S13, T-01…T-19 (core), HTTP API
+python -m pytest -v                         # 37 tests: S1–S13, T-01…T-19 (core), HTTP API
 python -m scripts.evaluate_extraction       # per-attribute precision; set EXTRACTOR=gemini or claude for a real run
 ```
 
