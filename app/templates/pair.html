@@ -32,7 +32,7 @@
 {% else %}<span class="note">—</span>{% endif %}</td>{% endfor %}</tr>{% endfor %}</table></section>
 
 <section><h2>Open flags</h2>
-{% for f in flags %}<p class="flag">● {{ (f.side or "").upper() }} {{ labels.get(f.attribute, f.attribute) }} — {{ f.type }}{% if f["values"] %}: {% for v in f["values"] %}{{ v.value }} {{ v.unit or "" }} [{{ v.doc_id }}]{% if not loop.last %} vs {% endif %}{% endfor %}{% endif %}</p>
+{% for f in flags %}<p class="flag">● {{ (f.side or "").upper() }} {{ labels.get(f.attribute, f.attribute) }} — {{ f.type }}{% if f["values"] %}: {% for v in f["values"] %}{{ v.value }} {{ v.unit or "" }} {% if v.doc_id %}[{{ v.doc_id }}]{% elif v.side %}({{ v.side.upper() }}){% endif %}{% if not loop.last %} vs {% endif %}{% endfor %}{% endif %}</p>
 {% else %}<p class="note">No open flags.</p>{% endfor %}</section>
 
 <section><h2>Dossier (IF-07, IF-08) and decision (IF-09, IF-10)</h2>
